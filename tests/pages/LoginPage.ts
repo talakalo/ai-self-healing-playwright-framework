@@ -12,12 +12,12 @@ export class LoginPage extends BasePage {
   constructor(page: Page) {
     super(page);
 
-    this.loginPage = page.getByTestId("login-page");
-    this.heading = page.getByRole("heading", { name: "Sign in to the QA dashboard" });
-    this.emailInput = page.getByTestId("login-email");
-    this.passwordInput = page.getByTestId("login-password");
-    this.submitButton = page.getByTestId("login-submit");
-    this.errorMessage = page.getByTestId("login-error");
+    this.loginPage = this.locator("login.page");
+    this.heading = this.locator("login.heading");
+    this.emailInput = this.locator("login.emailInput");
+    this.passwordInput = this.locator("login.passwordInput");
+    this.submitButton = this.locator("login.submitButton");
+    this.errorMessage = this.locator("login.errorMessage");
   }
 
   async open(): Promise<void> {

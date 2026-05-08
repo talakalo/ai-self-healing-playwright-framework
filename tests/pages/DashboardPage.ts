@@ -12,12 +12,12 @@ export class DashboardPage extends BasePage {
   constructor(page: Page) {
     super(page);
 
-    this.dashboardPage = page.getByTestId("dashboard-page");
-    this.title = page.getByTestId("dashboard-title");
-    this.totalTestsMetric = page.getByTestId("metric-total-tests");
-    this.healedTestsMetric = page.getByTestId("metric-healed-tests");
-    this.blockedHealingMetric = page.getByTestId("metric-blocked-healing");
-    this.logoutButton = page.getByTestId("logout-button");
+    this.dashboardPage = this.locator("dashboard.page");
+    this.title = this.locator("dashboard.title");
+    this.totalTestsMetric = this.locator("dashboard.totalTestsMetric");
+    this.healedTestsMetric = this.locator("dashboard.healedTestsMetric");
+    this.blockedHealingMetric = this.locator("dashboard.blockedHealingMetric");
+    this.logoutButton = this.locator("dashboard.logoutButton");
   }
 
   async expectLoaded(): Promise<void> {

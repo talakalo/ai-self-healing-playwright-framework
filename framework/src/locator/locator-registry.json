@@ -1,0 +1,134 @@
+{
+  "login.page": {
+    "page": "LoginPage",
+    "intent": "login page container",
+    "primary": "[data-testid='login-page']",
+    "fallbacks": [
+      "main:has-text('Sign in to the QA dashboard')"
+    ],
+    "actionType": "expectVisible",
+    "critical": true
+  },
+  "login.heading": {
+    "page": "LoginPage",
+    "intent": "login page heading",
+    "primary": "h1:has-text('Sign in to the QA dashboard')",
+    "fallbacks": [
+      "text=Sign in to the QA dashboard"
+    ],
+    "actionType": "expectVisible",
+    "critical": true
+  },
+  "login.emailInput": {
+    "page": "LoginPage",
+    "intent": "enter user email",
+    "primary": "[data-testid='login-email']",
+    "fallbacks": [
+      "input[name='email']",
+      "input[type='email']",
+      "input[placeholder='tal@example.com']"
+    ],
+    "expectedRole": "textbox",
+    "actionType": "fill",
+    "critical": true
+  },
+  "login.passwordInput": {
+    "page": "LoginPage",
+    "intent": "enter user password",
+    "primary": "[data-testid='login-password']",
+    "fallbacks": [
+      "input[name='password']",
+      "input[type='password']",
+      "input[placeholder='Password123!']"
+    ],
+    "expectedRole": "textbox",
+    "actionType": "fill",
+    "critical": true
+  },
+  "login.submitButton": {
+    "page": "LoginPage",
+    "intent": "submit login form",
+    "primary": "[data-testid='login-submit']",
+    "fallbacks": [
+      "button:has-text('Login')",
+      "button:has-text('Sign in')",
+      "button[type='submit']"
+    ],
+    "expectedRole": "button",
+    "actionType": "click",
+    "critical": true
+  },
+  "login.errorMessage": {
+    "page": "LoginPage",
+    "intent": "invalid credentials error message",
+    "primary": "[data-testid='login-error']",
+    "fallbacks": [
+      "[role='alert']",
+      "text=Invalid email or password"
+    ],
+    "actionType": "expectText",
+    "critical": false
+  },
+  "dashboard.page": {
+    "page": "DashboardPage",
+    "intent": "dashboard page container after successful login",
+    "primary": "[data-testid='dashboard-page']",
+    "fallbacks": [
+      "main:has-text('Dashboard')"
+    ],
+    "actionType": "expectVisible",
+    "critical": true
+  },
+  "dashboard.title": {
+    "page": "DashboardPage",
+    "intent": "dashboard title",
+    "primary": "[data-testid='dashboard-title']",
+    "fallbacks": [
+      "h1:has-text('Dashboard')",
+      "text=Dashboard"
+    ],
+    "actionType": "expectText",
+    "critical": true
+  },
+  "dashboard.totalTestsMetric": {
+    "page": "DashboardPage",
+    "intent": "total tests metric card",
+    "primary": "[data-testid='metric-total-tests']",
+    "fallbacks": [
+      "article:has-text('Total Tests')"
+    ],
+    "actionType": "expectVisible",
+    "critical": false
+  },
+  "dashboard.healedTestsMetric": {
+    "page": "DashboardPage",
+    "intent": "healed tests metric card",
+    "primary": "[data-testid='metric-healed-tests']",
+    "fallbacks": [
+      "article:has-text('Healed Tests')"
+    ],
+    "actionType": "expectVisible",
+    "critical": false
+  },
+  "dashboard.blockedHealingMetric": {
+    "page": "DashboardPage",
+    "intent": "blocked healing metric card",
+    "primary": "[data-testid='metric-blocked-healing']",
+    "fallbacks": [
+      "article:has-text('Blocked Healing')"
+    ],
+    "actionType": "expectVisible",
+    "critical": false
+  },
+  "dashboard.logoutButton": {
+    "page": "DashboardPage",
+    "intent": "logout from dashboard",
+    "primary": "[data-testid='logout-button']",
+    "fallbacks": [
+      "button:has-text('Logout')"
+    ],
+    "expectedRole": "button",
+    "actionType": "click",
+    "critical": true
+  }
+}
