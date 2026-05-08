@@ -37,3 +37,16 @@ The framework is designed to heal test infrastructure problems such as broken lo
 ## Project Status
 
 Phase 0: Repository foundation
+## Running the Baseline E2E Tests
+
+```bash
+pnpm run test:e2e
+
+The baseline tests validate the demo app login flow before self-healing is introduced.
+
+Current baseline coverage:
+
+Login page rendering
+Invalid login validation
+Successful login
+Logout flow

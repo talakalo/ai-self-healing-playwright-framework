@@ -21,6 +21,12 @@ export default defineConfig({
     screenshot: "only-on-failure",
     video: "retain-on-failure"
   },
+  webServer: {
+    command: "pnpm run demo:start",
+    url: baseURL,
+    reuseExistingServer: !process.env.CI,
+    timeout: 120_000
+  },
   projects: [
     {
       name: "chromium",
