@@ -18,7 +18,9 @@
     "report:healing": "node -e \"const fs=require('fs'); const p='reports/healing/healing-events.json'; console.log(fs.existsSync(p)?fs.readFileSync(p,'utf8'):'No healing report found yet.');\"",
     "test:e2e:healing-demo": "RUN_HEALING_DEMO=true HEALING_MODE=retry playwright test tests/e2e/healing-login.spec.ts",
     "test:e2e:healing-demo:headed": "RUN_HEALING_DEMO=true HEALING_MODE=retry playwright test tests/e2e/healing-login.spec.ts --headed",
-    "report:healing:clear": "node -e \"const fs=require('fs'); const p='reports/healing/healing-events.json'; if(fs.existsSync(p)) fs.unlinkSync(p); console.log('Healing report cleared');\""
+    "report:healing:clear": "node -e \"const fs=require('fs'); const p='reports/healing/healing-events.json'; if(fs.existsSync(p)) fs.unlinkSync(p); console.log('Healing report cleared');\"",
+    "report:healing:html": "tsx framework/src/reporting/HtmlReportWriter.ts",
+    "report:healing:open": "pnpm run report:healing:html && open reports/html/healing-dashboard.html"
   },
   "keywords": [
     "playwright",
@@ -35,6 +37,7 @@
   "devDependencies": {
     "@playwright/test": "^1.49.0",
     "@types/node": "^22.0.0",
+    "tsx": "^4.21.0",
     "typescript": "^5.6.0",
     "vitest": "^2.1.0"
   }

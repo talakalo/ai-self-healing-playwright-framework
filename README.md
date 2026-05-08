@@ -83,3 +83,25 @@ to:
 [data-testid='sign-in-submit']
 
 The framework detects the locator failure, validates a safe fallback selector, retries the click, completes login, and writes the healing event to reports/healing/healing-events.json.
+
+## Healing HTML Dashboard
+
+Generate the HTML dashboard:
+
+```bash
+pnpm run report:healing:html
+
+Open the dashboard locally on macOS:
+
+pnpm run report:healing:open
+
+The dashboard summarizes:
+
+healing attempts
+healed selectors
+blocked attempts
+failed attempts
+confidence score
+old selector vs new selector
+failure classification
+retry mode

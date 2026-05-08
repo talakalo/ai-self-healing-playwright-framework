@@ -57,3 +57,13 @@ API/server failures
 permission failures
 business logic failures
 payment failures
+
+## Generate the HTML dashboard
+
+```bash
+pnpm run report:healing:html
+
+Open it on macOS:
+
+open reports/html/healing-dashboard.html
+
