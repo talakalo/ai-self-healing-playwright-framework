@@ -4,6 +4,9 @@
   "private": true,
   "description": "AI-powered self-healing Playwright automation framework with locator recovery, selector validation, healing reports, and human-controlled AI suggestions.",
   "scripts": {
+    "demo:start": "pnpm --filter demo-app dev",
+    "demo:build": "pnpm --filter demo-app build",
+    "demo:preview": "pnpm --filter demo-app preview",
     "test:e2e": "playwright test",
     "test:e2e:headed": "playwright test --headed",
     "test:e2e:debug": "playwright test --debug",
