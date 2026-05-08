@@ -1,0 +1,95 @@
+name: Playwright Self-Healing QA
+
+on:
+  push:
+    branches:
+      - main
+      - dev
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  validate:
+    name: Validate framework and self-healing demo
+    runs-on: ubuntu-latest
+
+    env:
+      BASE_URL: http://localhost:5173
+      PRIMARY_ACTION_TIMEOUT_MS: 3000
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Enable Corepack
+        run: corepack enable
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install Playwright browsers
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Build demo app
+        run: pnpm run demo:build
+
+      - name: Typecheck
+        run: pnpm run typecheck
+
+      - name: Run unit tests
+        run: pnpm run test:unit
+
+      - name: Run baseline E2E tests
+        run: pnpm run test:e2e
+
+      - name: Clear healing report
+        run: pnpm run report:healing:clear
+
+      - name: Run self-healing demo
+        run: pnpm run test:e2e:healing-demo
+
+      - name: Generate healing HTML dashboard
+        run: pnpm run report:healing:html
+
+      - name: Print healing JSON report
+        if: always()
+        run: pnpm run report:healing
+
+      - name: Upload Playwright report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report/
+          if-no-files-found: ignore
+
+      - name: Upload Playwright test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-test-results
+          path: test-results/
+          if-no-files-found: ignore
+
+      - name: Upload healing JSON report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: healing-json-report
+          path: reports/healing/
+          if-no-files-found: ignore
+
+      - name: Upload healing HTML dashboard
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: healing-html-dashboard
+          path: reports/html/
+          if-no-files-found: ignore

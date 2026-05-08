@@ -105,3 +105,26 @@ confidence score
 old selector vs new selector
 failure classification
 retry mode
+
+## CI/CD
+
+The project includes a GitHub Actions workflow that validates the full framework:
+
+- installs dependencies
+- builds the demo app
+- runs TypeScript checks
+- runs unit tests
+- runs baseline Playwright E2E tests
+- runs the intentional broken-locator self-healing demo
+- generates the healing HTML dashboard
+- uploads Playwright and healing reports as CI artifacts
+
+Workflow file:
+
+```txt
+.github/workflows/playwright-self-healing.yml
+
+The self-healing demo runs in CI with:
+
+RUN_HEALING_DEMO=true HEALING_MODE=retry playwright test tests/e2e/healing-login.spec.ts
+
