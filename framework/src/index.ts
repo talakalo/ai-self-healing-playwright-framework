@@ -1,6 +1,8 @@
 export { HealingActions } from "./actions/HealingActions";
 export { LocatorRegistry, locatorRegistry } from "./locator/LocatorRegistry";
 export { FailureClassifier } from "./healing/FailureClassifier";
+export { SelectorScorer } from "./locator/SelectorScorer";
+export { SelectorValidator } from "./locator/SelectorValidator";
 
 export type { HealingActionMetadata, HealingActionType } from "./actions/ActionTypes";
 export type {
@@ -12,3 +14,11 @@ export type {
   LocatorDefinition,
   LocatorRegistryMap
 } from "./locator/types";
+export type {
+  SelectorRisk,
+  SelectorScore
+} from "./locator/SelectorScorer";
+export type {
+  SelectorValidationRequest,
+  SelectorValidationResult
+} from "./locator/SelectorValidator";
