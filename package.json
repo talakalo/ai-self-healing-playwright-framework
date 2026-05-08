@@ -15,7 +15,7 @@
     "test:unit": "vitest run --config vitest.config.ts",
     "test:all": "pnpm run typecheck && pnpm run test:unit && pnpm run test:e2e",
     "typecheck": "tsc --noEmit",
-    "report:healing": "echo \"Healing report generator will be added in a later phase\""
+    "report:healing": "node -e \"const fs=require('fs'); const p='reports/healing/healing-events.json'; console.log(fs.existsSync(p)?fs.readFileSync(p,'utf8'):'No healing report found yet.');\""
   },
   "keywords": [
     "playwright",
