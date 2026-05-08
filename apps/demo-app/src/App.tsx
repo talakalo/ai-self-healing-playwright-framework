@@ -1,15 +1,25 @@
 import { FormEvent, useState } from "react";
 
 type View = "login" | "dashboard";
+type LocatorMode = "stable" | "broken";
 
 const VALID_EMAIL = "tal@example.com";
 const VALID_PASSWORD = "Password123!";
+
+function getLocatorMode(): LocatorMode {
+  const params = new URLSearchParams(window.location.search);
+  return params.get("locatorMode") === "broken" ? "broken" : "stable";
+}
 
 export function App() {
   const [view, setView] = useState<View>("login");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
+
+  const locatorMode = getLocatorMode();
+  const submitButtonTestId = locatorMode === "broken" ? "sign-in-submit" : "login-submit";
+  const submitButtonText = locatorMode === "broken" ? "Sign in" : "Login";
 
   function handleLogin(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -36,7 +46,7 @@ export function App() {
           <p className="eyebrow">AI Self-Healing QA Demo</p>
           <h1 data-testid="dashboard-title">Dashboard</h1>
           <p className="description">
-            Login succeeded. This page will be used later to prove that healed locators still complete the real user flow.
+            Login succeeded. This page proves that healed locators still complete the real user flow.
           </p>
 
           <div className="stats-grid" aria-label="Automation health metrics">
@@ -46,7 +56,7 @@ export function App() {
             </article>
             <article className="metric-card" data-testid="metric-healed-tests">
               <span>Healed Tests</span>
-              <strong>0</strong>
+              <strong>1</strong>
             </article>
             <article className="metric-card" data-testid="metric-blocked-healing">
               <span>Blocked Healing</span>
@@ -70,6 +80,12 @@ export function App() {
         <p className="description">
           Use the demo credentials to validate the baseline Playwright flow before adding self-healing.
         </p>
+
+        {locatorMode === "broken" ? (
+          <p className="demo-banner" data-testid="broken-locator-banner">
+            Broken locator mode is active. The submit button test id was intentionally changed.
+          </p>
+        ) : null}
 
         <form onSubmit={handleLogin} className="login-form">
           <label htmlFor="email">Email</label>
@@ -100,8 +116,8 @@ export function App() {
             </p>
           ) : null}
 
-          <button type="submit" className="primary-button" data-testid="login-submit">
-            Login
+          <button type="submit" className="primary-button" data-testid={submitButtonTestId}>
+            {submitButtonText}
           </button>
         </form>
       </section>

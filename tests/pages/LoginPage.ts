@@ -10,6 +10,10 @@ export class LoginPage extends BasePage {
     await this.goto("/");
   }
 
+  async openBrokenLocatorDemo(): Promise<void> {
+    await this.goto("/?locatorMode=broken");
+  }
+
   async expectLoaded(): Promise<void> {
     await this.heal.expectVisible("login.page");
     await this.heal.expectVisible("login.heading");

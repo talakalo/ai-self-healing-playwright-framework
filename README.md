@@ -60,3 +60,26 @@ The test suite now uses a Page Object Model structure:
 - `DashboardPage` owns dashboard assertions and logout behavior.
 
 This keeps E2E tests readable and prepares the framework for the self-healing action layer.
+
+## Self-Healing Demo
+
+Run the normal E2E suite:
+
+```bash
+pnpm run test:e2e
+
+Run the intentional broken-locator demo:
+
+pnpm run report:healing:clear
+pnpm run test:e2e:healing-demo
+pnpm run report:healing
+
+In the healing demo, the app intentionally changes the submit button selector from:
+
+[data-testid='login-submit']
+
+to:
+
+[data-testid='sign-in-submit']
+
+The framework detects the locator failure, validates a safe fallback selector, retries the click, completes login, and writes the healing event to reports/healing/healing-events.json.

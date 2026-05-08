@@ -136,3 +136,14 @@ input:focus {
     grid-template-columns: 1fr;
   }
 }
+
+.demo-banner {
+  margin: 0 0 20px;
+  border: 1px solid #f59e0b;
+  border-radius: 14px;
+  background: #fffbeb;
+  color: #92400e;
+  padding: 12px 14px;
+  font-weight: 700;
+  line-height: 1.5;
+}
