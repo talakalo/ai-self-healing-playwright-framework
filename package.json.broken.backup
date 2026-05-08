@@ -1,0 +1,49 @@
+{
+  "name": "ai-self-healing-playwright-framework",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI-powered self-healing Playwright automation framework with locator recovery, selector validation, healing reports, and human-controlled AI suggestions.",
+  "scripts": {
+    "demo:start": "pnpm --filter demo-app dev",
+    "demo:build": "pnpm --filter demo-app build",
+    "demo:preview": "pnpm --filter demo-app preview",
+    "test:e2e": "playwright test",
+    "test:e2e:headed": "playwright test --headed",
+    "test:e2e:debug": "playwright test --debug",
+    "test:e2e:healing": "HEALING_MODE=retry playwright test",
+    "test:e2e:suggest": "HEALING_MODE=suggest playwright test",
+    "typecheck": "tsc --noEmit",
+    "report:healing": "echo \"Healing report generator will be added in a later phase\""
+  },
+  "keywords": [
+    "playwright",
+    "typescript",
+    "qa-automation",
+    "sdet",
+    "self-healing-tests",
+    "ai-testing",
+    "test-automation",
+    "e2e-testing"
+  ],
+  "author": "Tal Akalo",
+  "license": "MIT",
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
+  }
+  
+}
+node - <<'NODE'
+const fs = require("fs");
+
+const pkg = JSON.parse(fs.readFileSync("package.json", "utf8"));
+
+pkg.scripts = {
+  ...pkg.scripts,
+  "test:unit": "vitest run",
+  "test:all": "pnpm run typecheck && pnpm run test:unit && pnpm run test:e2e"
+};
+
+fs.writeFileSync("package.json", `${JSON.stringify(pkg, null, 2)}\n`);
+NODE
