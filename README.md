@@ -50,3 +50,13 @@ Login page rendering
 Invalid login validation
 Successful login
 Logout flow
+
+## Page Object Model
+
+The test suite now uses a Page Object Model structure:
+
+- `BasePage` provides shared page behavior.
+- `LoginPage` owns login page locators and actions.
+- `DashboardPage` owns dashboard assertions and logout behavior.
+
+This keeps E2E tests readable and prepares the framework for the self-healing action layer.
