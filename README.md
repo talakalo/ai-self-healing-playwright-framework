@@ -1,130 +1,256 @@
 # AI Self-Healing Playwright Framework
 
-An AI-powered self-healing QA automation framework built with Playwright and TypeScript.
+![CI](https://github.com/talakalo/ai-self-healing-playwright-framework/actions/workflows/playwright-self-healing.yml/badge.svg)
+
+An AI-ready self-healing QA automation framework built with **Playwright + TypeScript**.
+
+The framework demonstrates how automated tests can recover from safe locator failures without hiding real product bugs.
+
+---
 
 ## Problem
 
-Modern automation frameworks often break when UI locators change. This project demonstrates a safer self-healing approach that detects locator failures, validates fallback selectors, retries only when safe, and records every healing decision.
+Modern UI automation frameworks often fail when locators change.
 
-## Core Principle
+Example:
 
-Self-healing should not hide real product bugs.
+```txt
+[data-testid='login-submit']
 
-The framework is designed to heal test infrastructure problems such as broken locators, not business logic failures or real application defects.
+changes to:
 
-## Planned Features
+[data-testid='sign-in-submit']
 
-- Playwright + TypeScript E2E framework
-- Demo app with intentionally breakable locators
-- Locator registry
-- Healing action wrapper
-- Failure classifier
-- Selector validation
-- Fallback selector recovery
-- Healing event reports
-- AI selector suggestion agent
-- HTML dashboard
-- GitHub Actions CI
+Traditional automation fails immediately, even if the user flow still works.
 
-## Tech Stack
+This project introduces a controlled self-healing layer that can:
 
-- Playwright
-- TypeScript
-- pnpm
-- React/Vite demo app
-- Optional AI integration
+detect locator-related failures
+classify whether the failure is healable
+validate fallback selectors before retrying
+retry only when safe
+log every healing event
+generate a healing dashboard
+keep humans in control
+Core Principle
 
-## Project Status
+Self-healing should not hide real bugs.
 
-Phase 0: Repository foundation
-## Running the Baseline E2E Tests
+This framework is designed to heal test infrastructure problems, such as broken locators.
 
-```bash
+It does not heal:
+
+assertion failures
+API/server failures
+permission failures
+payment failures
+business logic defects
+unexpected product behavior
+Architecture
+Current Features
+Playwright + TypeScript E2E framework
+Demo React/Vite application
+Page Object Model
+Central locator registry
+Healing action wrapper
+Failure classifier
+Selector quality scoring
+Selector validation
+Fallback selector recovery
+JSON healing event report
+HTML healing dashboard
+GitHub Actions CI workflow
+CI artifacts for Playwright and healing reports
+Self-Healing Demo
+
+The demo intentionally breaks the login submit locator.
+
+Original selector:
+
+[data-testid='login-submit']
+
+Broken selector in the app:
+
+[data-testid='sign-in-submit']
+
+Validated fallback selector:
+
+button:has-text('Sign in')
+
+The framework then:
+
+detects the failed primary selector
+classifies the failure as LOCATOR_TIMEOUT
+validates the fallback selector
+retries the click action
+completes the login flow
+writes the healing event report
+generates the HTML dashboard
+Example Healing Event
+{
+  "locatorKey": "login.submitButton",
+  "actionType": "click",
+  "oldSelector": "[data-testid='login-submit']",
+  "newSelector": "button:has-text('Sign in')",
+  "failureType": "LOCATOR_TIMEOUT",
+  "status": "healed",
+  "confidence": 0.7,
+  "mode": "retry",
+  "reason": "Recovered using fallback selector: Visible text selector"
+}
+Tech Stack
+Area	Technology
+Test framework	Playwright
+Language	TypeScript
+Unit tests	Vitest
+Demo app	React + Vite
+CI/CD	GitHub Actions
+Reports	JSON + HTML
+Package manager	pnpm
+Project Structure
+ai-self-healing-playwright-framework/
+├── apps/
+│   └── demo-app/
+├── framework/
+│   └── src/
+│       ├── actions/
+│       ├── healing/
+│       ├── locator/
+│       └── reporting/
+├── tests/
+│   ├── e2e/
+│   └── pages/
+├── reports/
+│   ├── healing/
+│   └── html/
+├── docs/
+└── .github/
+    └── workflows/
+Installation
+pnpm install
+pnpm exec playwright install
+Run the Demo App
+pnpm run demo:start
+
+Open:
+
+http://localhost:5173
+
+Demo credentials:
+
+Email: tal@example.com
+Password: Password123!
+Run Tests
+
+Run all validation:
+
+pnpm run test:all
+
+Run unit tests:
+
+pnpm run test:unit
+
+Run baseline E2E tests:
+
 pnpm run test:e2e
 
-The baseline tests validate the demo app login flow before self-healing is introduced.
-
-Current baseline coverage:
-
-Login page rendering
-Invalid login validation
-Successful login
-Logout flow
-
-## Page Object Model
-
-The test suite now uses a Page Object Model structure:
-
-- `BasePage` provides shared page behavior.
-- `LoginPage` owns login page locators and actions.
-- `DashboardPage` owns dashboard assertions and logout behavior.
-
-This keeps E2E tests readable and prepares the framework for the self-healing action layer.
-
-## Self-Healing Demo
-
-Run the normal E2E suite:
-
-```bash
-pnpm run test:e2e
-
-Run the intentional broken-locator demo:
+Run the self-healing demo:
 
 pnpm run report:healing:clear
 pnpm run test:e2e:healing-demo
 pnpm run report:healing
 
-In the healing demo, the app intentionally changes the submit button selector from:
-
-[data-testid='login-submit']
-
-to:
-
-[data-testid='sign-in-submit']
-
-The framework detects the locator failure, validates a safe fallback selector, retries the click, completes login, and writes the healing event to reports/healing/healing-events.json.
-
-## Healing HTML Dashboard
-
 Generate the HTML dashboard:
 
-```bash
 pnpm run report:healing:html
 
-Open the dashboard locally on macOS:
+Open dashboard on macOS:
 
-pnpm run report:healing:open
+open reports/html/healing-dashboard.html
+Healing Modes
+Mode	Behavior
+off	No healing. Fail normally.
+suggest	Suggest fallback but do not retry.
+retry	Validate fallback and retry action.
+approve	Future mode for human approval.
+auto-pr	Future mode for automatic selector-fix PRs.
 
-The dashboard summarizes:
+Current demo mode:
 
-healing attempts
-healed selectors
-blocked attempts
-failed attempts
-confidence score
-old selector vs new selector
-failure classification
-retry mode
+HEALING_MODE=retry
+CI/CD
 
-## CI/CD
+The GitHub Actions workflow validates:
 
-The project includes a GitHub Actions workflow that validates the full framework:
+dependency installation
+demo app build
+TypeScript typecheck
+unit tests
+baseline Playwright E2E tests
+self-healing demo test
+HTML healing dashboard generation
+artifact upload
 
-- installs dependencies
-- builds the demo app
-- runs TypeScript checks
-- runs unit tests
-- runs baseline Playwright E2E tests
-- runs the intentional broken-locator self-healing demo
-- generates the healing HTML dashboard
-- uploads Playwright and healing reports as CI artifacts
+Workflow:
 
-Workflow file:
-
-```txt
 .github/workflows/playwright-self-healing.yml
+Why This Does Not Hide Bugs
 
-The self-healing demo runs in CI with:
+The framework only attempts recovery when the failure classifier marks the issue as healable.
 
-RUN_HEALING_DEMO=true HEALING_MODE=retry playwright test tests/e2e/healing-login.spec.ts
+Allowed examples:
 
+locator timeout
+element not found
+strict mode violation
+changed selector
+changed visible text
+
+Blocked examples:
+
+failed assertion
+wrong dashboard text
+HTTP 500
+permission error
+failed payment
+business rule failure
+
+This keeps the framework safe for real QA environments.
+
+Roadmap
+V1 — Done
+Playwright framework
+Demo app
+Locator registry
+Healing wrapper
+Failure classifier
+Selector validator
+Fallback recovery
+JSON report
+HTML dashboard
+GitHub Actions CI
+V2 — Planned
+AI selector suggestion agent
+AI root cause analysis
+SQLite learning store
+Human approval workflow
+Selector fix review command
+V3 — Future
+Auto PR creation for selector fixes
+Jira test case ingestion
+AI test generation
+Flaky test analytics
+Coverage intelligence dashboard
+Slack/Teams notification
+Author
+
+Built by Tal Akalo as a senior QA Automation / SDET portfolio project.
+
+Focus areas:
+
+Playwright
+TypeScript
+test automation architecture
+CI/CD
+self-healing automation
+AI-assisted QA
