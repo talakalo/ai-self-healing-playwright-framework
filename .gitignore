@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.env
+.env.local
+
+playwright-report/
+test-results/
+blob-report/
+
+reports/screenshots/
+reports/traces/
+reports/html/
+reports/healing/*.json
+
+.DS_Store
+.idea/
+.vscode/

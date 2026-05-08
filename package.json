@@ -1,0 +1,32 @@
+{
+  "name": "ai-self-healing-playwright-framework",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI-powered self-healing Playwright automation framework with locator recovery, selector validation, healing reports, and human-controlled AI suggestions.",
+  "scripts": {
+    "test:e2e": "playwright test",
+    "test:e2e:headed": "playwright test --headed",
+    "test:e2e:debug": "playwright test --debug",
+    "test:e2e:healing": "HEALING_MODE=retry playwright test",
+    "test:e2e:suggest": "HEALING_MODE=suggest playwright test",
+    "typecheck": "tsc --noEmit",
+    "report:healing": "echo \"Healing report generator will be added in a later phase\""
+  },
+  "keywords": [
+    "playwright",
+    "typescript",
+    "qa-automation",
+    "sdet",
+    "self-healing-tests",
+    "ai-testing",
+    "test-automation",
+    "e2e-testing"
+  ],
+  "author": "Tal Akalo",
+  "license": "MIT",
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
+  }
+}
