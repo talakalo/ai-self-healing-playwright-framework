@@ -2,11 +2,26 @@
 
 ![CI](https://github.com/talakalo/ai-self-healing-playwright-framework/actions/workflows/playwright-self-healing.yml/badge.svg)
 
-An AI-ready self-healing QA automation framework built with **Playwright + TypeScript**.
+A **Playwright + TypeScript** portfolio project for recovering from locator changes without hiding product failures.
 
 The framework demonstrates how automated tests can recover from safe locator failures without hiding real product bugs.
 
 ---
+
+## Try it in two minutes
+
+Use Node.js 20 and pnpm 9.15.4. The Playwright configuration starts the local demo app, so this example does not need an external website or an API key.
+
+```bash
+corepack enable
+pnpm install --frozen-lockfile
+pnpm exec playwright install chromium
+pnpm run report:healing:clear
+pnpm run test:e2e:healing-demo
+pnpm run report:healing:html
+```
+
+Open `reports/html/healing-dashboard.html` to see the locator that failed, the fallback that was used, and the outcome. The current recovery mechanism uses deterministic rules and validated fallbacks. LLM-based suggestions are on the roadmap.
 
 ## Problem
 
